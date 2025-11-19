@@ -1,0 +1,65 @@
+﻿@{
+    var titel = ViewData["Title"] as string ?? "Café Sonnenschein";
+}
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@titel - Café Sonnenschein</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="seitenraster">
+        <header class="kopfbereich">
+            <div class="logo">
+                <img src="~/images/logo-cafe.png" alt="Logo Cafe Sonnenschein" class="logo-bild" />
+                <div class="logo-text">
+                    <h1>Cafe Sonnenschein</h1>
+                    <p>Ihr gemütliches Cafe im Herzen der Stadt</p>
+                </div>
+            </div>
+        </header>
+
+        <nav class="hauptnavigation">
+            <ul>
+                <li>
+                    <a class="nav-link @(ViewContext.RouteData.Values["action"] as string == "Index" ? "nav-link-aktiv" : "")"
+                       asp-controller="Home" asp-action="Index">Startseite</a>
+                </li>
+                <li>
+                    <a class="nav-link @(ViewContext.RouteData.Values["action"] as string == "Ueber" ? "nav-link-aktiv" : "")"
+                       asp-controller="Home" asp-action="Ueber">Über uns</a>
+                </li>
+                <li>
+                    <a class="nav-link @(ViewContext.RouteData.Values["action"] as string == "Angebote" ? "nav-link-aktiv" : "")"
+                       asp-controller="Home" asp-action="Angebote">Angebote</a>
+                </li>
+                <li>
+                    <a class="nav-link @(ViewContext.RouteData.Values["action"] as string == "Kontakt" ? "nav-link-aktiv" : "")"
+                       asp-controller="Home" asp-action="Kontakt">Kontakt</a>
+                </li>
+                <li>
+                    <a class="nav-link @(ViewContext.RouteData.Values["action"] as string == "Reservierung" ? "nav-link-aktiv" : "")"
+                       asp-controller="Home" asp-action="Reservierung">Reservierung</a>
+                </li>
+                <li>
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"] as string == "Gaestebuch" ? "nav-link-aktiv" : "")"
+                       asp-controller="Gaestebuch" asp-action="Index">Gästebuch</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="seiteninhalt">
+            @RenderBody()
+        </main>
+
+        <footer class="fussbereich">
+            <p>&copy; 2025 Café Sonnenschein – Alle Rechte vorbehalten.</p>
+        </footer>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

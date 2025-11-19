@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Startseite";
+    Layout = "_Layout";
+}
+
+<section class="bereich heldenbereich">
+    <h2>Willkommen im Cafe Sonnenschein</h2>
+    <p>
+        Geniessen Sie frischen Kaffee, hausgemachte Kuchen und eine entspannte Atmosphäre.
+        Seit unserer Eröffnung im Juni 2024 steckt in jedem Kaffee, jedem Stück Kuchen
+        und in jedem kleinen Detail unseres Cafés viel Liebe, Leidenschaft und Sorgfalt.
+        Wir möchten Ihnen einen Ort schenken, an dem Sie sich wohlfühlen, zur Ruhe kommen
+        und die schönen Momente des Lebens genießen können.
+
+    </p>
+    <a class="primar-knopf" asp-controller="Home" asp-action="Angebote">Zu unseren Angeboten</a>
+</section>
+
+<aside class="bereich galerie-bereich">
+    <h2>Ein Eindruck aus dem Cafe</h2>
+    <div class="galerie-liste">
+        <figure class="galerie-element">
+            <img src="~/images/cafe-innen-1.jpg" alt="Gemütlicher Innenraum" />
+            <figcaption>Gemütlicher Innenbereich</figcaption>
+        </figure>
+        <figure class="galerie-element">
+            <img src="~/images/cafe-kaffee-1.jpg" alt="Frischer Kaffee" />
+            <figcaption>Frisch zubereiteter Kaffee</figcaption>
+        </figure>
+        <figure class="galerie-element">
+            <img src="~/images/cafe-kuchen-1.jpg" alt="Hausgemachter Kuchen" />
+            <figcaption>Hausgemachter Kuchen</figcaption>
+        </figure>
+    </div>
+</aside>

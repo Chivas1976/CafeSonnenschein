@@ -1,0 +1,84 @@
+﻿@model CafeSonnenschein_19._11._2025.Models.GaestebuchEintragModel
+
+@{
+    ViewData["Title"] = "Gästebuch";
+    Layout = "_Layout";
+    var eintraege = ViewBag.Eintraege as List<CafeSonnenschein_19._11._2025.Models.GaestebuchEintragModel>
+                    ?? new List<CafeSonnenschein_19._11._2025.Models.GaestebuchEintragModel>();
+}
+
+<section class="bereich">
+    <h2>Gästebuch</h2>
+    <p>
+        Erzählen Sie uns, wie Ihnen das Cafe Sonnenschein gefallen hat.
+        Wir freuen uns über jedes ehrliche Feedback.
+    </p>
+
+    @if (ViewBag.Erfolg != null)
+    {
+        <div class="meldung-erfolg">
+            @ViewBag.Erfolg
+        </div>
+    }
+
+    <form asp-action="Index" method="post" class="kontaktformular">
+        <div asp-validation-summary="ModelOnly" class="text-validierung"></div>
+
+        <div class="formularfeld">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld formularfeld-inline">
+            <label asp-for="Bewertung"></label>
+            <input asp-for="Bewertung" type="number" min="1" max="5" />
+            <span asp-validation-for="Bewertung" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld">
+            <label asp-for="Nachricht"></label>
+            <textarea asp-for="Nachricht" rows="4"></textarea>
+            <span asp-validation-for="Nachricht" class="text-validierung"></span>
+        </div>
+
+        <button type="submit" class="primar-knopf">Eintrag speichern</button>
+    </form>
+</section>
+
+<section class="bereich">
+    <h3>Die neuesten Einträge</h3>
+
+    @if (!eintraege.Any())
+    {
+        <p>Noch keine Einträge vorhanden. Seien Sie die erste Person, die etwas schreibt!</p>
+    }
+    else
+    {
+        <ul class="gaestebuch-liste">
+            @foreach (var eintrag in eintraege)
+            {
+                <li class="gaestebuch-eintrag">
+                    <div class="gaestebuch-kopf">
+                        <span class="gaestebuch-name">@eintrag.Name</span>
+                        <span class="gaestebuch-bewertung">
+                            @eintrag.Bewertung von 5 ★
+                        </span>
+                    </div>
+                    <div class="gaestebuch-datum">
+                        @eintrag.Erstellungsdatum.ToString("dd.MM.yyyy HH:mm")
+                    </div>
+                    <p class="gaestebuch-text">
+                        @eintrag.Nachricht
+                    </p>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

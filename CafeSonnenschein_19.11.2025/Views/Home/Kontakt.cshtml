@@ -1,0 +1,93 @@
+﻿@model CafeSonnenschein_19._11._2025.Models.KontaktModel
+
+@{
+    ViewData["Title"] = "Kontakt";
+    Layout = "_Layout";
+}
+
+<section class="bereich kontaktbereich">
+    <h2>Kontakt</h2>
+
+    @if (ViewBag.Erfolg != null)
+    {
+        <div class="meldung-erfolg">
+            @ViewBag.Erfolg
+        </div>
+    }
+
+    <p>Schreiben Sie uns eine Nachricht oder reservieren Sie einen Tisch im Cafe Sonnenschein.</p>
+
+    <form asp-action="Kontakt" method="post" class="kontaktformular">
+        <div asp-validation-summary="ModelOnly" class="text-validierung"></div>
+
+        <div class="formularfeld">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld">
+            <label asp-for="Thema"></label>
+            <select asp-for="Thema">
+                <option value="">Bitte wählen</option>
+                <option value="Reservierung">Reservierung</option>
+                <option value="Frage">Allgemeine Frage</option>
+                <option value="Feedback">Feedback</option>
+            </select>
+            <span asp-validation-for="Thema" class="text-validierung"></span>
+        </div>
+
+        <fieldset class="formularfeld">
+            <legend>Art der Anfrage</legend>
+            <div class="optionengruppe">
+                <label>
+                    <input type="radio" asp-for="Anfrageart" value="Einzelperson" />
+                    Einzelperson
+                </label>
+                <label>
+                    <input type="radio" asp-for="Anfrageart" value="Gruppe" />
+                    Gruppe
+                </label>
+                <label>
+                    <input type="radio" asp-for="Anfrageart" value="Firma" />
+                    Firma
+                </label>
+            </div>
+            <span asp-validation-for="Anfrageart" class="text-validierung"></span>
+        </fieldset>
+
+        <div class="formularfeld">
+            <label asp-for="Nachricht"></label>
+            <textarea asp-for="Nachricht" rows="5"></textarea>
+            <span asp-validation-for="Nachricht" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld formularfeld-inline">
+            <label asp-for="Gaeste"></label>
+            <input asp-for="Gaeste" type="number" min="1" max="20" />
+            <span asp-validation-for="Gaeste" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld checkboxfeld">
+            <label>
+                <input asp-for="DatenschutzAkzeptiert" />
+                Ich akzeptiere die Datenschutzerklärung.
+            </label>
+            <span asp-validation-for="DatenschutzAkzeptiert" class="text-validierung"></span>
+        </div>
+
+        <button type="submit" class="primar-knopf">Nachricht senden</button>
+    </form>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,405 @@
+/* Grundlayout und Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background-color: #f5f5f5;
+}
+
+/* Seitenraster mit CSS Grid */
+
+.seitenraster {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "kopf kopf"
+        "navigation inhalt"
+        "fuss fuss";
+    min-height: 100vh;
+}
+
+/* Bereiche im Raster */
+
+.kopfbereich {
+    grid-area: kopf;
+    background: linear-gradient(90deg, #f2b880, #f7d7a8);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hauptnavigation {
+    grid-area: navigation;
+    background-color: #fff;
+    border-right: 1px solid #e0e0e0;
+    padding: 1.5rem 1rem;
+}
+
+.seiteninhalt {
+    grid-area: inhalt;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(240px, 1.2fr);
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.fussbereich {
+    grid-area: fuss;
+    text-align: center;
+    padding: 1rem;
+    background-color: #fff;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.85rem;
+}
+
+/* Logo im Kopfbereich */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-symbol {
+    font-size: 2.5rem;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.logo-text p {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+}
+
+/* Navigation */
+
+.hauptnavigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.hauptnavigation a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    text-decoration: none;
+    color: #333;
+    border-radius: 0.4rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .hauptnavigation a:hover,
+    .hauptnavigation a:focus {
+        background-color: #f2b880;
+        color: #222;
+    }
+
+.hauptnavigation .nav-link-aktiv {
+    background-color: #e08b3f;
+    color: #ffffff;
+}
+
+/* Inhaltsspalte links + optionaler Seitenbereich rechts */
+
+.seiteninhalt > section,
+.seiteninhalt > div {
+    min-width: 0;
+}
+
+/* Wir nutzen eine Spalte für den Hauptinhalt,
+   das Aside wird einfach mit eigener Klasse gestylt,
+   falls du später eins hinzufügst. */
+
+/* Allgemeine Bereichsboxen */
+
+.bereich {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    margin-bottom: 1.5rem;
+}
+
+    .bereich h2 {
+        margin-top: 0;
+    }
+
+/* Heldenbereich auf der Startseite (Index) */
+
+.heldenbereich {
+    background: radial-gradient(circle at top left, #ffe1c4, #ffffff);
+}
+
+    .heldenbereich p {
+        max-width: 42rem;
+    }
+
+/* Buttons */
+
+.primar-knopf {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    background-color: #e08b3f;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+    .primar-knopf:hover,
+    .primar-knopf:focus {
+        background-color: #cf7e36;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        transform: translateY(-1px);
+    }
+
+/* Angebotsliste (Angebote.cshtml) */
+
+.bereich ul {
+    padding-left: 1.4rem;
+}
+
+/* Kontaktformular */
+
+.kontaktbereich {
+    max-width: 720px;
+}
+
+.kontaktformular {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.formularfeld {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.formularfeld-inline {
+    max-width: 220px;
+}
+
+.formularfeld label,
+fieldset legend {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.kontaktformular input,
+.kontaktformular select,
+.kontaktformular textarea {
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.4rem;
+    border: 1px solid #ccc;
+    font: inherit;
+}
+
+    .kontaktformular input:focus,
+    .kontaktformular select:focus,
+    .kontaktformular textarea:focus {
+        outline: 2px solid #f2b880;
+        outline-offset: 1px;
+        border-color: #e08b3f;
+    }
+
+.optionengruppe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+    .optionengruppe label {
+        font-weight: 400;
+    }
+
+.checkboxfeld {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.text-validierung {
+    color: #b00020;
+    font-size: 0.85rem;
+}
+
+.meldung-erfolg {
+    background-color: #d9f5dd;
+    border: 1px solid #6bbf74;
+    color: #225c31;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .seitenraster {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "kopf"
+            "navigation"
+            "inhalt"
+            "fuss";
+    }
+
+    .hauptnavigation {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+        .hauptnavigation ul {
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 0.25rem;
+            overflow-x: auto;
+        }
+
+        .hauptnavigation a {
+            white-space: nowrap;
+            padding: 0.5rem 0.7rem;
+            font-size: 0.9rem;
+        }
+
+    .seiteninhalt {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem;
+    }
+}
+/* Logo-Bild */
+
+.logo-bild {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Galerie auf der Startseite */
+
+.galerie-bereich .galerie-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.galerie-element {
+    flex: 1 1 220px;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+    .galerie-element img {
+        width: 100%;
+        height: auto; 
+        max-height: 260px; 
+        object-fit: contain; 
+        display: block;
+        background-color: #ffffff; 
+    }
+
+
+    .galerie-element figcaption {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+@media (max-width: 600px) {
+    .kopfbereich {
+        padding: 1rem 1.2rem;
+    }
+
+    .logo-text h1 {
+        font-size: 1.3rem;
+    }
+
+    .formularfeld-inline {
+        max-width: 100%;
+    }
+    .freie-tische-anzeige {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .freie-tische-liste {
+        list-style: none;
+        margin: 0.4rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+        .freie-tische-liste li {
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid #e08b3f;
+            font-size: 0.85rem;
+        }
+    .gaestebuch-liste {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .gaestebuch-eintrag {
+        padding: 0.9rem 1rem;
+        border-radius: 0.75rem;
+        background-color: #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .gaestebuch-kopf {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .gaestebuch-name {
+        font-weight: 600;
+    }
+
+    .gaestebuch-bewertung {
+        font-size: 0.9rem;
+    }
+
+    .gaestebuch-datum {
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 0.1rem;
+    }
+
+    .gaestebuch-text {
+        margin: 0.5rem 0 0;
+    }
+}

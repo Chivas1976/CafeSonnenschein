@@ -1,0 +1,89 @@
+﻿@model CafeSonnenschein_19._11._2025.Models.TischReservierungModel
+
+@{
+    ViewData["Title"] = "Reservierung";
+    Layout = "_Layout";
+    var freieTische = ViewBag.FreieTische as List<int> ?? new List<int>();
+}
+
+<section class="bereich">
+    <h2>Tischreservierung</h2>
+
+    @if (ViewBag.Erfolg != null)
+    {
+        <div class="meldung-erfolg">
+            @ViewBag.Erfolg
+        </div>
+    }
+
+    <p>
+        Wählen Sie Datum, Uhrzeit und einen freien Tisch aus, um eine Reservierung
+        im Cafe Sonnenschein vorzunehmen.
+    </p>
+
+    <div class="freie-tische-anzeige">
+        <strong>Freie Tische für @Model.DatumUhrzeit.ToString("dd.MM.yyyy HH:mm"):</strong>
+        @if (freieTische.Any())
+        {
+            <ul class="freie-tische-liste">
+                @foreach (var tisch in freieTische)
+                {
+                    <li>Tisch @tisch</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <span>Zu diesem Zeitpunkt sind alle Tische belegt.</span>
+        }
+    </div>
+
+    <form asp-action="Reservierung" method="post" class="kontaktformular">
+        <div asp-validation-summary="ModelOnly" class="text-validierung"></div>
+
+        <div class="formularfeld">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld">
+            <label asp-for="DatumUhrzeit"></label>
+            <input asp-for="DatumUhrzeit" type="datetime-local"
+                   value="@Model.DatumUhrzeit.ToString("yyyy-MM-ddTHH:mm")" />
+            <span asp-validation-for="DatumUhrzeit" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld formularfeld-inline">
+            <label asp-for="Personen"></label>
+            <input asp-for="Personen" type="number" min="1" max="8" />
+            <span asp-validation-for="Personen" class="text-validierung"></span>
+        </div>
+
+        <div class="formularfeld">
+            <label asp-for="TischNummer"></label>
+            <select asp-for="TischNummer">
+                <option value="">Bitte Tisch wählen</option>
+                @foreach (var tisch in freieTische)
+                {
+                    <option value="@tisch">Tisch @tisch</option>
+                }
+            </select>
+            <span asp-validation-for="TischNummer" class="text-validierung"></span>
+        </div>
+
+        <button type="submit" class="primar-knopf">Tisch reservieren</button>
+    </form>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
