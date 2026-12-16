@@ -3,6 +3,16 @@
 Responsive Webanwendung für ein fiktives Café, umgesetzt mit **ASP.NET Core MVC** und **.NET 9**.
 Neben informativen Seiten bietet die Anwendung drei interaktive Funktionen: Kontaktformular, Tischreservierung und Gästebuch.
 
+## Screenshots
+
+**Startseite**
+
+<img src="https://github.com/user-attachments/assets/043350f6-b6d0-4a0d-9ba2-808897c7dac5" alt="Startseite von Café Sonnenschein" width="100%">
+
+**Tischreservierung mit Anzeige freier Tische**
+
+<img src="https://github.com/user-attachments/assets/39bffead-eb80-4022-b29e-22e7cd0f0183" alt="Tischreservierung" width="100%">
+
 ## Funktionen
 
 - **Kontaktformular** – Validierung auf Client- und Serverseite über DataAnnotations
