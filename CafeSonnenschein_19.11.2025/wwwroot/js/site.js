@@ -1,4 +1,16 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+// Menü-Schalter für kleine Bildschirme:
+// Öffnet und schließt die Hauptnavigation und aktualisiert aria-expanded.
+(function () {
+    const schalter = document.querySelector(".menue-schalter");
+    const navigation = document.getElementById("hauptnavigation");
 
-// Write your JavaScript code.
+    if (!schalter || !navigation) {
+        return;
+    }
+
+    schalter.addEventListener("click", function () {
+        const istOffen = schalter.getAttribute("aria-expanded") === "true";
+        schalter.setAttribute("aria-expanded", String(!istOffen));
+        navigation.classList.toggle("ist-offen", !istOffen);
+    });
+})();

@@ -1,4 +1,37 @@
-/* Grundlayout und Reset */
+/* ==========================================================================
+   Café Sonnenschein – Stylesheet (Redesign „Warm & Clean“, Version 2)
+   Aufbau:
+   1. Variablen         6. Startseite (Held, Karten, Hinweisleiste)
+   2. Grundlagen        7. Unterseiten (Bereiche)
+   3. Kopfbereich       8. Formulare und Meldungen
+   4. Knöpfe            9. Reservierung und Gästebuch
+   5. Fußbereich       10. Responsive Anpassungen
+   ========================================================================== */
+
+/* 1. Variablen ------------------------------------------------------------- */
+
+:root {
+    --farbe-text: #2b1d14;
+    --farbe-text-leise: #5c4a3d;
+    --farbe-hintergrund: #fffbf5;
+    --farbe-flaeche: #f6ece0;
+    --farbe-linie: #efe4d6;
+    --farbe-rahmen: #d9c7b3;
+    --farbe-akzent: #c2621a;
+    --farbe-akzent-dunkel: #a35214;
+    --farbe-akzent-hell: #f0a35e;
+    --farbe-dunkel: #2b1d14;
+    --farbe-fehler: #b00020;
+
+    --schrift-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --schrift-titel: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+    --radius-klein: 0.5rem;
+    --radius-gross: 1.25rem;
+    --breite-max: 75rem;
+}
+
+/* 2. Grundlagen ------------------------------------------------------------ */
 
 *,
 *::before,
@@ -8,186 +41,464 @@
 
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--schrift-text);
+    font-size: 1rem;
     line-height: 1.6;
-    color: #222;
-    background-color: #f5f5f5;
+    color: var(--farbe-text);
+    background-color: var(--farbe-hintergrund);
 }
 
-/* Seitenraster mit CSS Grid */
-
-.seitenraster {
-    display: grid;
-    grid-template-columns: 230px 1fr;
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-        "kopf kopf"
-        "navigation inhalt"
-        "fuss fuss";
-    min-height: 100vh;
+img {
+    max-width: 100%;
+    display: block;
 }
 
-/* Bereiche im Raster */
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.15;
+}
+
+h1,
+h2 {
+    font-family: var(--schrift-titel);
+    font-weight: 600;
+}
+
+a {
+    color: var(--farbe-akzent-dunkel);
+}
+
+:focus-visible {
+    outline: 3px solid var(--farbe-akzent-hell);
+    outline-offset: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--breite-max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.visuell-versteckt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Sprunglink für Tastaturnutzer: nur bei Fokus sichtbar */
+.sprunglink {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    background: var(--farbe-dunkel);
+    color: #fff;
+    border-radius: var(--radius-klein);
+}
+
+    .sprunglink:focus {
+        top: 1rem;
+    }
+
+/* 3. Kopfbereich ----------------------------------------------------------- */
 
 .kopfbereich {
-    grid-area: kopf;
-    background: linear-gradient(90deg, #f2b880, #f7d7a8);
-    padding: 1.5rem 2rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: var(--farbe-hintergrund);
+    border-bottom: 1px solid var(--farbe-linie);
 }
 
-.hauptnavigation {
-    grid-area: navigation;
-    background-color: #fff;
-    border-right: 1px solid #e0e0e0;
-    padding: 1.5rem 1rem;
-}
-
-.seiteninhalt {
-    grid-area: inhalt;
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(240px, 1.2fr);
-    gap: 2rem;
-    padding: 2rem;
-}
-
-.fussbereich {
-    grid-area: fuss;
-    text-align: center;
-    padding: 1rem;
-    background-color: #fff;
-    border-top: 1px solid #e0e0e0;
-    font-size: 0.85rem;
-}
-
-/* Logo im Kopfbereich */
-
-.logo {
+.kopf-innen {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
 }
 
-.logo-symbol {
-    font-size: 2.5rem;
+.marke {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--farbe-text);
 }
 
-.logo-text h1 {
-    margin: 0;
-    font-size: 1.7rem;
+.logo-bild {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-.logo-text p {
-    margin: 0.2rem 0 0;
-    font-size: 0.95rem;
+.marke-name {
+    font-family: var(--schrift-titel);
+    font-size: 1.4rem;
+    font-weight: 600;
 }
-
-/* Navigation */
 
 .hauptnavigation ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 1.75rem;
 }
 
-.hauptnavigation a {
-    display: block;
-    padding: 0.6rem 0.8rem;
+.nav-link {
+    color: var(--farbe-text);
     text-decoration: none;
-    color: #333;
-    border-radius: 0.4rem;
-    transition: background-color 0.2s, color 0.2s;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
 }
 
-    .hauptnavigation a:hover,
-    .hauptnavigation a:focus {
-        background-color: #f2b880;
-        color: #222;
+    .nav-link:hover {
+        color: var(--farbe-akzent-dunkel);
     }
 
-.hauptnavigation .nav-link-aktiv {
-    background-color: #e08b3f;
-    color: #ffffff;
+.nav-link-aktiv {
+    color: var(--farbe-akzent-dunkel);
+    border-bottom-color: var(--farbe-akzent-hell);
 }
 
-/* Inhaltsspalte links + optionaler Seitenbereich rechts */
+.menue-schalter {
+    display: none;
+}
 
-.seiteninhalt > section,
-.seiteninhalt > div {
+/* 4. Knöpfe ---------------------------------------------------------------- */
+
+.knopf,
+.primar-knopf {
+    display: inline-block;
+    padding: 0.95rem 1.7rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.knopf-primaer,
+.primar-knopf {
+    background-color: var(--farbe-akzent);
+    color: #fff;
+}
+
+    .knopf-primaer:hover,
+    .primar-knopf:hover {
+        background-color: var(--farbe-akzent-dunkel);
+        color: #fff;
+    }
+
+.knopf-sekundaer {
+    background-color: transparent;
+    border-color: var(--farbe-rahmen);
+    color: var(--farbe-text);
+}
+
+    .knopf-sekundaer:hover {
+        border-color: var(--farbe-text);
+        color: var(--farbe-text);
+    }
+
+.knopf-hell {
+    background-color: var(--farbe-akzent-hell);
+    color: var(--farbe-dunkel);
+}
+
+    .knopf-hell:hover {
+        background-color: #f5b87f;
+        color: var(--farbe-dunkel);
+    }
+
+.knopf-klein {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+}
+
+.knopf-gruppe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.textlink {
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid var(--farbe-akzent-hell);
+    padding-bottom: 0.2rem;
+}
+
+/* 5. Fußbereich ------------------------------------------------------------ */
+
+.fussbereich {
+    background-color: var(--farbe-dunkel);
+    color: #e8dccf;
+    font-size: 0.9rem;
+}
+
+.fuss-innen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.fuss-spalte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+    .fuss-spalte strong {
+        color: #fff;
+    }
+
+    .fuss-spalte address {
+        font-style: normal;
+    }
+
+.fuss-marke {
+    font-family: var(--schrift-titel);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.fuss-hinweis {
+    color: #c9b8a6;
+}
+
+/* 6. Startseite ------------------------------------------------------------ */
+
+.held-innen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 5.5rem;
+}
+
+.held-text {
+    flex: 1 1 27rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.oberzeile {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--farbe-akzent-dunkel);
+}
+
+.held h1 {
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    line-height: 1.05;
+}
+
+.einleitung {
+    margin: 0;
+    max-width: 33rem;
+    font-size: 1.125rem;
+    color: var(--farbe-text-leise);
+}
+
+.eckdaten {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--farbe-text-leise);
+}
+
+    .eckdaten dt {
+        font-weight: 600;
+        color: var(--farbe-text);
+    }
+
+    .eckdaten dd {
+        margin: 0;
+    }
+
+.held-bild {
+    flex: 1 1 26rem;
     min-width: 0;
 }
 
-/* Wir nutzen eine Spalte f�r den Hauptinhalt,
-   das Aside wird einfach mit eigener Klasse gestylt,
-   falls du sp�ter eins hinzuf�gst. */
+    .held-bild img {
+        width: 100%;
+        height: 35rem;
+        object-fit: cover;
+        border-radius: 1.5rem;
+    }
 
-/* Allgemeine Bereichsboxen */
+.abschnitt {
+    padding: 5.5rem 0;
+}
+
+.abschnitt-getoent {
+    background-color: var(--farbe-flaeche);
+}
+
+.abschnitt-kopf {
+    max-width: 40rem;
+    margin-bottom: 2.5rem;
+}
+
+    .abschnitt-kopf h2,
+    .hinweisleiste h2 {
+        font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+        margin-bottom: 0.75rem;
+    }
+
+    .abschnitt-kopf p,
+    .hinweisleiste p {
+        margin: 0;
+        color: var(--farbe-text-leise);
+        font-size: 1.05rem;
+    }
+
+.karten-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.karte {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--farbe-hintergrund);
+    border-radius: var(--radius-gross);
+    overflow: hidden;
+}
+
+    .karte img {
+        width: 100%;
+        height: 14rem;
+        object-fit: cover;
+    }
+
+.karte-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+}
+
+    .karte-text h3 {
+        font-size: 1.25rem;
+    }
+
+    .karte-text p {
+        margin: 0;
+        color: var(--farbe-text-leise);
+        font-size: 0.95rem;
+    }
+
+.karte-dunkel {
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    background-color: var(--farbe-dunkel);
+    color: #fffbf5;
+    min-height: 21rem;
+}
+
+    .karte-dunkel .karte-text {
+        padding: 2rem 2rem 0;
+        gap: 0.75rem;
+    }
+
+    .karte-dunkel h3 {
+        font-family: var(--schrift-titel);
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+
+    .karte-dunkel p {
+        color: #e8dccf;
+    }
+
+    .karte-dunkel .knopf {
+        align-self: flex-start;
+        margin-left: 2rem;
+    }
+
+.karte-symbol {
+    color: var(--farbe-akzent-hell);
+}
+
+.hinweisleiste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* 7. Unterseiten ----------------------------------------------------------- */
+
+/* Unterseiten nutzen weiterhin .bereich – zentriert und lesbar begrenzt */
+.seiteninhalt > .bereich {
+    max-width: 55rem;
+    margin: 3.5rem auto;
+}
 
 .bereich {
-    background-color: #ffffff;
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    background-color: #fff;
+    border: 1px solid var(--farbe-linie);
+    border-radius: var(--radius-gross);
+    padding: 2.5rem;
     margin-bottom: 1.5rem;
 }
 
     .bereich h2 {
-        margin-top: 0;
+        font-size: 2rem;
+        margin-bottom: 1rem;
     }
 
-/* Heldenbereich auf der Startseite (Index) */
-
-.heldenbereich {
-    background: radial-gradient(circle at top left, #ffe1c4, #ffffff);
-}
-
-    .heldenbereich p {
-        max-width: 42rem;
+    .bereich h3 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
     }
 
-/* Buttons */
-
-.primar-knopf {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.7rem 1.4rem;
-    border-radius: 999px;
-    border: none;
-    background-color: #e08b3f;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
-}
-
-    .primar-knopf:hover,
-    .primar-knopf:focus {
-        background-color: #cf7e36;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-        transform: translateY(-1px);
+    .bereich p {
+        color: var(--farbe-text-leise);
     }
 
-/* Angebotsliste (Angebote.cshtml) */
+    .bereich ul {
+        padding-left: 1.4rem;
+    }
 
-.bereich ul {
-    padding-left: 1.4rem;
-}
-
-/* Kontaktformular */
-
-.kontaktbereich {
-    max-width: 720px;
-}
+/* 8. Formulare und Meldungen ---------------------------------------------- */
 
 .kontaktformular {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-top: 1rem;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
 }
 
 .formularfeld {
@@ -197,7 +508,7 @@ body {
 }
 
 .formularfeld-inline {
-    max-width: 220px;
+    max-width: 14rem;
 }
 
 .formularfeld label,
@@ -209,24 +520,43 @@ fieldset legend {
 .kontaktformular input,
 .kontaktformular select,
 .kontaktformular textarea {
-    padding: 0.55rem 0.65rem;
-    border-radius: 0.4rem;
-    border: 1px solid #ccc;
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--farbe-rahmen);
+    border-radius: var(--radius-klein);
+    background-color: #fff;
     font: inherit;
+    color: var(--farbe-text);
 }
+
+    .kontaktformular input[type="checkbox"],
+    .kontaktformular input[type="radio"] {
+        width: auto;
+        accent-color: var(--farbe-akzent);
+    }
 
     .kontaktformular input:focus,
     .kontaktformular select:focus,
     .kontaktformular textarea:focus {
-        outline: 2px solid #f2b880;
+        outline: 3px solid var(--farbe-akzent-hell);
         outline-offset: 1px;
-        border-color: #e08b3f;
+        border-color: var(--farbe-akzent);
     }
+
+.kontaktformular fieldset {
+    border: 1px solid var(--farbe-rahmen);
+    border-radius: var(--radius-klein);
+    padding: 0.75rem 1rem 1rem;
+}
+
+.kontaktformular .primar-knopf {
+    align-self: flex-start;
+}
 
 .optionengruppe {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 1rem;
 }
 
     .optionengruppe label {
@@ -240,166 +570,198 @@ fieldset legend {
 }
 
 .text-validierung {
-    color: #b00020;
+    color: var(--farbe-fehler);
     font-size: 0.85rem;
 }
 
 .meldung-erfolg {
-    background-color: #d9f5dd;
+    background-color: #e6f4e8;
     border: 1px solid #6bbf74;
     color: #225c31;
-    padding: 0.8rem 1rem;
-    border-radius: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-klein);
     margin-bottom: 1rem;
 }
 
-/* Responsive Design */
+/* 9. Reservierung und Gästebuch ------------------------------------------- */
+/* Hinweis: In Version 1 lagen diese Regeln versehentlich nur im
+   Smartphone-Media-Query und wirkten auf dem Desktop nicht. */
 
-@media (max-width: 900px) {
-    .seitenraster {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto 1fr auto;
-        grid-template-areas:
-            "kopf"
-            "navigation"
-            "inhalt"
-            "fuss";
+.freie-tische-anzeige {
+    margin-bottom: 1.5rem;
+}
+
+.freie-tische-liste {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bereich .freie-tische-liste {
+    padding-left: 0;
+}
+
+.freie-tische-liste li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--farbe-akzent-hell);
+    background-color: var(--farbe-hintergrund);
+    font-size: 0.9rem;
+}
+
+.gaestebuch-liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bereich .gaestebuch-liste {
+    padding-left: 0;
+}
+
+.gaestebuch-eintrag {
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-klein);
+    background-color: var(--farbe-hintergrund);
+    border: 1px solid var(--farbe-linie);
+}
+
+.gaestebuch-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.gaestebuch-name {
+    font-weight: 600;
+}
+
+.gaestebuch-bewertung {
+    font-size: 0.9rem;
+    color: var(--farbe-akzent-dunkel);
+}
+
+.gaestebuch-datum {
+    font-size: 0.8rem;
+    color: var(--farbe-text-leise);
+}
+
+.gaestebuch-text {
+    margin: 0.5rem 0 0;
+}
+
+/* 10. Responsive Anpassungen ---------------------------------------------- */
+
+/* Tablet und Smartphone: Navigation über den Menü-Schalter */
+@media (max-width: 960px) {
+    .kopf-innen {
+        flex-wrap: wrap;
+    }
+
+    .menue-schalter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--farbe-rahmen);
+        border-radius: var(--radius-klein);
+        background: transparent;
+        cursor: pointer;
+    }
+
+    /* Drei Striche aus einem Element und zwei Schatten */
+    .menue-schalter-linie {
+        width: 20px;
+        height: 2px;
+        background-color: var(--farbe-text);
+        box-shadow: 0 -6px 0 var(--farbe-text), 0 6px 0 var(--farbe-text);
     }
 
     .hauptnavigation {
-        border-right: none;
-        border-bottom: 1px solid #e0e0e0;
+        display: none;
+        width: 100%;
     }
+
+        .hauptnavigation.ist-offen {
+            display: block;
+        }
 
         .hauptnavigation ul {
-            flex-direction: row;
-            justify-content: space-between;
+            flex-direction: column;
+            align-items: stretch;
             gap: 0.25rem;
-            overflow-x: auto;
+            padding: 0.5rem 0 1rem;
         }
 
-        .hauptnavigation a {
-            white-space: nowrap;
-            padding: 0.5rem 0.7rem;
-            font-size: 0.9rem;
-        }
-
-    .seiteninhalt {
-        grid-template-columns: 1fr;
-        padding: 1.5rem 1rem;
-    }
-}
-/* Logo-Bild */
-
-.logo-bild {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-}
-
-/* Galerie auf der Startseite */
-
-.galerie-bereich .galerie-liste {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.galerie-element {
-    flex: 1 1 220px;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    background-color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-    .galerie-element img {
-        width: 100%;
-        height: auto; 
-        max-height: 260px; 
-        object-fit: contain; 
+    .nav-link {
         display: block;
-        background-color: #ffffff; 
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--farbe-linie);
     }
 
-
-    .galerie-element figcaption {
-        padding: 0.6rem 0.9rem;
-        font-size: 0.9rem;
+    .nav-link-aktiv {
+        border-bottom-color: var(--farbe-akzent-hell);
     }
 
+    .hauptnavigation .knopf {
+        margin-top: 0.75rem;
+        width: 100%;
+    }
+
+    .held-bild img {
+        height: 24rem;
+    }
+
+    .abschnitt {
+        padding: 4rem 0;
+    }
+}
+
+/* Smartphone */
 @media (max-width: 600px) {
-    .kopfbereich {
-        padding: 1rem 1.2rem;
+    .container {
+        padding: 0 1rem;
     }
 
-    .logo-text h1 {
-        font-size: 1.3rem;
+    .held-innen {
+        padding-top: 2.5rem;
+        padding-bottom: 3.5rem;
+        gap: 2rem;
     }
+
+    .held-bild img {
+        height: 17rem;
+    }
+
+    .knopf-gruppe .knopf {
+        flex: 1 1 100%;
+    }
+
+    .seiteninhalt > .bereich {
+        margin: 1.5rem 1rem;
+    }
+
+    .bereich {
+        padding: 1.5rem;
+    }
+
+        .bereich h2 {
+            font-size: 1.6rem;
+        }
 
     .formularfeld-inline {
         max-width: 100%;
     }
-    .freie-tische-anzeige {
-        margin-bottom: 1rem;
-        font-size: 0.95rem;
-    }
 
-    .freie-tische-liste {
-        list-style: none;
-        margin: 0.4rem 0 0;
-        padding: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-    }
-
-        .freie-tische-liste li {
-            padding: 0.25rem 0.6rem;
-            border-radius: 999px;
-            border: 1px solid #e08b3f;
-            font-size: 0.85rem;
-        }
-    .gaestebuch-liste {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .gaestebuch-eintrag {
-        padding: 0.9rem 1rem;
-        border-radius: 0.75rem;
-        background-color: #ffffff;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .gaestebuch-kopf {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.5rem;
-    }
-
-    .gaestebuch-name {
-        font-weight: 600;
-    }
-
-    .gaestebuch-bewertung {
-        font-size: 0.9rem;
-    }
-
-    .gaestebuch-datum {
-        font-size: 0.8rem;
-        color: #777;
-        margin-top: 0.1rem;
-    }
-
-    .gaestebuch-text {
-        margin: 0.5rem 0 0;
+    .kontaktformular .primar-knopf {
+        align-self: stretch;
     }
 }
